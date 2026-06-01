@@ -1,967 +1,514 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8">
-　<meta name="robots" content="noindex, nofollow">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ワンMジェネレーターweb版 v1.0</title>
-  <style>
-    :root {
-      --bg: #f7f7f8;
-      --panel: #ffffff;
-      --text: #222;
-      --muted: #666;
-      --line: #ddd;
-      --accent: #333;
-      --danger: #b3261e;
-      --soft: #f0f0f2;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      padding: 20px;
-      background: var(--bg);
-      color: var(--text);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      line-height: 1.6;
-    }
-
-    main {
-      max-width: 880px;
-      margin: 0 auto;
-    }
-
-    h1 {
-      font-size: 1.6rem;
-      margin: 0 0 16px;
-    }
-
-    h2 {
-      font-size: 1.1rem;
-      margin: 0 0 12px;
-    }
-
-    .panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 1px 3px rgba(0,0,0,.04);
-    }
-
-    .row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    label {
-      font-weight: 700;
-    }
-
-    input[type="date"], input[type="file"] {
-      padding: 9px 10px;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      font-size: 1rem;
-      background: #fff;
-    }
-
-    button {
-      border: 1px solid var(--accent);
-      background: var(--accent);
-      color: #fff;
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: .95rem;
-      cursor: pointer;
-    }
-
-    button.secondary {
-      background: #fff;
-      color: var(--accent);
-    }
-
-    button.danger {
-      background: var(--danger);
-      border-color: var(--danger);
-    }
-
-    button:disabled {
-      opacity: .45;
-      cursor: not-allowed;
-    }
-
-    textarea {
-      width: 100%;
-      min-height: 220px;
-      resize: vertical;
-      padding: 12px;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      font-size: 1rem;
-      line-height: 1.55;
-      font-family: inherit;
-    }
-
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .stat {
-      background: var(--soft);
-      border-radius: 12px;
-      padding: 10px 12px;
-    }
-
-    .stat .label {
-      display: block;
-      color: var(--muted);
-      font-size: .82rem;
-    }
-
-    .stat .value {
-      display: block;
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .result {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px;
-      margin: 14px 0;
-    }
-
-    .card {
-      background: var(--soft);
-      border-radius: 14px;
-      padding: 18px 10px;
-      text-align: center;
-      font-size: 1.3rem;
-      font-weight: 800;
-      min-height: 72px;
-      display: grid;
-      place-items: center;
-    }
-
-    .message {
-      margin-top: 10px;
-      color: var(--muted);
-      white-space: pre-wrap;
-    }
-
-    .message.error {
-      color: var(--danger);
-      font-weight: 700;
-    }
-
-    .history-list {
-      display: grid;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .history-item {
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 10px 12px;
-      background: #fff;
-    }
-
-    .history-main {
-      font-weight: 800;
-    }
-
-    .history-sub {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .small {
-      color: var(--muted);
-      font-size: .9rem;
-    }
-
-    .warning {
-      border: 1px solid #e0b500;
-      background: #fff8d8;
-      border-radius: 12px;
-      padding: 10px 12px;
-      margin-top: 10px;
-      color: #5f4c00;
-    }
-
-    .hidden {
-      display: none !important;
-    }
-
-    @media (max-width: 560px) {
-      body {
-        padding: 12px;
-      }
-
-      .result {
-        grid-template-columns: 1fr;
-      }
-
-      button {
-        width: 100%;
-      }
-
-      input[type="date"], input[type="file"] {
-        width: 100%;
-      }
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>ワンMジェネレーター web版 v2.1.2 sync</title>
+<style>
+:root{--bg:#f7f7f8;--panel:#fff;--text:#222;--muted:#666;--line:#ddd;--accent:#333;--danger:#b3261e;--soft:#f0f0f2;--ok:#176b3a;--warn-bg:#fff8d8;--warn-border:#e0b500}
+*{box-sizing:border-box}
+body{margin:0;padding:18px;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.6}
+main{max-width:980px;margin:0 auto}
+h1{font-size:1.55rem;margin:0 0 16px}
+h2{font-size:1.12rem;margin:0 0 12px}
+h3{font-size:1rem;margin:14px 0 8px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:16px;box-shadow:0 1px 3px rgba(0,0,0,.04)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+label{font-weight:700}
+input[type="date"],input[type="file"]{padding:9px 10px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff}
+button{border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:10px;padding:9px 13px;font-size:.95rem;cursor:pointer}
+button.secondary{background:#fff;color:var(--accent)}
+button.danger{background:var(--danger);border-color:var(--danger)}
+button:disabled{opacity:.45;cursor:not-allowed}
+textarea{width:100%;resize:vertical;min-height:160px;padding:12px;border:1px solid var(--line);border-radius:12px;font-size:.98rem;line-height:1.55;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+textarea.plain{font-family:inherit;min-height:240px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+.stat{background:var(--soft);border-radius:12px;padding:10px 12px}
+.stat .label{display:block;color:var(--muted);font-size:.82rem}
+.stat .value{display:block;font-size:1.13rem;font-weight:800}
+.result{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.card{background:var(--soft);border-radius:14px;padding:18px 10px;text-align:center;font-size:1.32rem;font-weight:800;min-height:72px;display:grid;place-items:center}
+.message{margin-top:10px;color:var(--muted);white-space:pre-wrap}
+.message.error{color:var(--danger);font-weight:700}
+.message.ok{color:var(--ok);font-weight:700}
+.history-list{display:grid;gap:8px;margin-top:12px;max-height:360px;overflow:auto}
+.history-item{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#fff}
+.history-main{font-weight:800}
+.history-sub{color:var(--muted);font-size:.9rem}
+.small{color:var(--muted);font-size:.9rem}
+.warning{border:1px solid var(--warn-border);background:var(--warn-bg);border-radius:12px;padding:10px 12px;margin-top:10px;color:#5f4c00}
+.hidden{display:none!important}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(max-width:680px){body{padding:12px}.result{grid-template-columns:1fr}button,input[type="date"],input[type="file"]{width:100%}}
+</style>
 </head>
 <body>
 <main>
-  <h1>ワンMジェネレーターweb版 v1.0</h1>
+  <h1>ワンMジェネレーター web版 v2.1.2 sync</h1>
 
   <section class="panel">
     <h2>抽選</h2>
     <div class="row">
       <label for="drawDate">抽選日</label>
       <input id="drawDate" type="date">
-      <button id="drawButton">抽選</button>
-      <button id="copyButton" class="secondary">名前だけコピー</button>
-      <button id="copyAnnouncementButton" class="secondary">告知文コピー</button>
+      <button id="drawButton" type="button">抽選</button>
+      <button id="copyResultButton" class="secondary" type="button">結果をコピー</button>
     </div>
 
     <div class="stats">
-      <div class="stat">
-        <span class="label">登録キャラ数</span>
-        <span id="totalCount" class="value">0人</span>
-      </div>
-      <div class="stat">
-        <span class="label">抽選済み</span>
-        <span id="usedCount" class="value">0人</span>
-      </div>
-      <div class="stat">
-        <span class="label">残り候補</span>
-        <span id="remainingCount" class="value">0人</span>
-      </div>
-      <div class="stat">
-        <span class="label">次回抽選</span>
-        <span id="nextDrawCount" class="value">3 / 0</span>
-      </div>
-      <div class="stat">
-        <span class="label">ピン留め</span>
-        <span id="pinnedCount" class="value">0人</span>
-      </div>
+      <div class="stat"><span class="label">登録キャラ数</span><span id="totalCount" class="value">0人</span></div>
+      <div class="stat"><span class="label">選出済み</span><span id="usedCount" class="value">0人</span></div>
+      <div class="stat"><span class="label">未選出</span><span id="remainingCount" class="value">0人</span></div>
+      <div class="stat"><span class="label">次回抽選</span><span id="nextDrawCount" class="value">3 / 0</span></div>
+      <div class="stat"><span class="label">ピン留め</span><span id="pinnedCount" class="value">0人</span></div>
+      <div class="stat"><span class="label">リストID</span><span id="listHashView" class="value">-</span></div>
     </div>
 
-    <div id="result" class="result">
-      <div class="card">-</div>
-      <div class="card">-</div>
-      <div class="card">-</div>
-    </div>
+    <div id="result" class="result"><div class="card">-</div><div class="card">-</div><div class="card">-</div></div>
 
     <div class="row">
-      <button id="pinResetButton" class="secondary hidden">残り候補をピン留めして履歴リセット</button>
-      <button id="resetHistoryButton" class="danger">履歴をリセット</button>
+      <button id="pinResetButton" class="secondary hidden" type="button">端数をピン留めして一巡リセット</button>
+      <button id="resetUsedButton" class="danger" type="button">履歴と選出状態をリセット</button>
     </div>
-
     <div id="message" class="message"></div>
   </section>
 
   <section class="panel">
-    <h2>履歴</h2>
-    <div class="small">抽選結果は指定した日付に紐づいて保存されます。未来日付も、抽選した時点で正式結果として固定されます。</div>
-    <div id="historyList" class="history-list"></div>
-  </section>
-
-
-
-  <section class="panel">
     <h2>告知文テンプレート</h2>
-    <div class="small">
-      告知文コピーでは、選択中の日付と表示中の3人を使って下の形式でコピーします。
-    </div>
-    <textarea id="announcementPreview" readonly style="min-height:180px; margin-top:10px;"></textarea>
+    <div class="small">`{date}` に抽選日、`{names}` に3人まとめ、`{name1}` `{name2}` `{name3}` に各キャラ名が入ります。日付は 5/28 形式です。</div>
+    <textarea id="templateInput">次回{date}　22：00より開催　
+#深夜の真剣MMD60分一本勝負 ※東方版
+お題：{name1},{name2} ,{name3}  
+①チャレンジ精神・初心者歓迎
+②完成品はタグを付けて投稿
+③作りたいように作る
+④詳しいルールはプロフィール参照</textarea>
     <div class="row" style="margin-top:10px;">
-      <button id="refreshAnnouncementButton" class="secondary">告知文プレビュー更新</button>
-      <button id="copyAnnouncementButton2">告知文コピー</button>
+      <button id="copyTemplateButton" type="button">告知文をコピー</button>
+      <button id="saveTemplateButton" class="secondary" type="button">テンプレート保存</button>
+      <button id="resetTemplateButton" class="secondary" type="button">テンプレート初期化</button>
     </div>
-    <div class="small" style="margin-top:8px;">
-      日付は <code>5/30</code> のように年なしで入ります。お題は <code>魔理沙,フランドール,パチュリー</code> の形式です。
-    </div>
+    <div class="warning hidden" id="templatePreviewBox"></div>
   </section>
 
   <section class="panel">
-    <h2>書き出し / 読み込み</h2>
-    <div class="small">
-      バージョン更新やPC移動用のバックアップです。まずは「全部バックアップJSON」を残しておくのがおすすめです。
-    </div>
-    <div class="row" style="margin-top:10px;">
-      <button id="exportAllButton">全部バックアップJSON</button>
-      <button id="exportCharactersButton" class="secondary">キャラリストTXT</button>
-      <button id="exportHistoryButton" class="secondary">履歴CSV</button>
-    </div>
-    <div class="warning">
-      JSONは復元用、TXTはキャラリスト確認用、CSVは履歴確認用です。CSVはExcelやスプレッドシートで開けます。
-    </div>
-    <div class="row" style="margin-top:10px;">
-      <input id="importFile" type="file" accept=".json,application/json">
-      <button id="importAllButton" class="secondary">JSONから復元</button>
-    </div>
-    <div class="small" style="margin-top:8px;">
-      ※復元すると、現在のキャラリスト・履歴・ピン留めは読み込んだJSONの内容で上書きされます。
-    </div>
+    <h2>履歴</h2>
+    <div class="small">v2では、選出済み/未選出は履歴ではなく専用ステータスで管理します。履歴は「いつ何が出たか」の表示ログです。</div>
+    <div id="historyList" class="history-list"></div>
   </section>
 
   <section class="panel">
     <h2>キャラリスト編集</h2>
-    <div class="small">1行につき1キャラとして認識します。空行は無視されます。下に追記して保存すると、登録キャラ数が増えます。</div>
-    <textarea id="charactersInput" spellcheck="false" placeholder="霊夢&#10;魔理沙&#10;咲夜"></textarea>
+    <div class="small">1行につき1キャラとして認識します。空行は無視されます。並び順は STATE/HIST CODE の同期に使います。</div>
+    <textarea id="charactersInput" class="plain" spellcheck="false" placeholder="霊夢&#10;魔理沙&#10;咲夜"></textarea>
     <div id="duplicateWarning" class="warning hidden"></div>
     <div class="row" style="margin-top:10px;">
-      <button id="saveCharactersButton">キャラリストを保存</button>
-      <button id="loadSampleButton" class="secondary">サンプル3人を入れる</button>
+      <button id="applyListButton" type="button">リスト反映</button>
+      <button id="saveListButton" class="secondary" type="button">リスト保存</button>
+      <button id="loadSampleButton" class="secondary" type="button">サンプル3人を入れる</button>
     </div>
-    <div class="small" style="margin-top:8px;">
-      ※履歴がある状態でキャラリストを変更した場合、履歴は残ります。残り人数の計算は現在のキャラリスト基準で行います。
+    <div id="listDebug" class="small" style="margin-top:8px;"></div>
+  </section>
+
+  <section class="panel">
+    <h2>データ管理 / 同期コード</h2>
+    <div class="small">STATE CODE は選出/非選出だけを短く同期します。HIST CODE は日付付き履歴を同期します。FULL/LIST はJSONとして扱います。</div>
+
+    <h3>書き出し</h3>
+    <div class="row">
+      <button id="exportStateCodeButton" type="button">STATE CODE 書き出し</button>
+      <button id="exportHistCodeButton" type="button">HIST CODE 書き出し</button>
+      <button id="exportFullJsonButton" class="secondary" type="button">FULL JSON 書き出し</button>
+      <button id="exportListJsonButton" class="secondary" type="button">LIST JSON 書き出し</button>
     </div>
+    <textarea id="exportBox" placeholder="ここに書き出し結果が出ます"></textarea>
+    <div class="row" style="margin-top:10px;">
+      <button id="copyExportButton" type="button">書き出し内容をコピー</button>
+      <button id="downloadExportButton" class="secondary" type="button">書き出し内容をファイル保存</button>
+    </div>
+
+    <hr>
+
+    <h3>読み込み</h3>
+    <div class="small">同じ入力欄で自動判定します。`WM-STATE:` / `WM-HIST:` / FULL JSON / LIST JSON に対応。</div>
+    <textarea id="importBox" placeholder="ここに同期コードまたはJSONを貼り付け"></textarea>
+    <div class="row" style="margin-top:10px;">
+      <button id="importButton" type="button">読み込み</button>
+      <input id="importFileInput" type="file" accept=".json,.txt,text/plain,application/json">
+    </div>
+    <div id="dataMessage" class="message"></div>
   </section>
 </main>
 
 <script>
-(() => {
-  const STORAGE_KEY = "daily_three_character_draw_v1";
-  const APP_VERSION = "one_m_generator_web_v1.0";
+(function(){
+"use strict";
+const STORAGE_KEY="wanm_generator_v2_1_2_sync";
+const CODE_PREFIX_STATE="WM-STATE:";
+const CODE_PREFIX_HIST="WM-HIST:";
+const NOTICE_TEMPLATE_V212='次回{date}\u300022：00より開催\u3000\n#深夜の真剣MMD60分一本勝負 ※東方版\nお題：{name1},{name2} ,{name3}  \n①チャレンジ精神・初心者歓迎\n②完成品はタグを付けて投稿\n③作りたいように作る\n④詳しいルールはプロフィール参照';
+const OLD_SIMPLE_TEMPLATES=["次回{date} 22:00? #深夜の真剣MMD60分一本勝負 東方版 お題：{names}","次回{date} 22:00? #深夜の真剣MMD60分一本勝負 東方版 お題：{nmes}","次回{date} 22：00? #深夜の真剣MMD60分一本勝負 東方版 お題：{names}","次回{date} 22：00? #深夜の真剣MMD60分一本勝負 東方版 お題：{nmes}"];
+const data={
+  usedNames:[],
+  pinnedNames:[],
+  history:{},
+  template:'次回{date}\u300022：00より開催\u3000\n#深夜の真剣MMD60分一本勝負 ※東方版\nお題：{name1},{name2} ,{name3}  \n①チャレンジ精神・初心者歓迎\n②完成品はタグを付けて投稿\n③作りたいように作る\n④詳しいルールはプロフィール参照',
+  lastExportKind:"txt"
+};
+const el={};
+["drawDate","drawButton","copyResultButton","totalCount","usedCount","remainingCount","nextDrawCount","pinnedCount","listHashView","result","message","pinResetButton","resetUsedButton","templateInput","copyTemplateButton","saveTemplateButton","resetTemplateButton","templatePreviewBox","historyList","charactersInput","duplicateWarning","applyListButton","saveListButton","loadSampleButton","listDebug","exportStateCodeButton","exportHistCodeButton","exportFullJsonButton","exportListJsonButton","exportBox","copyExportButton","downloadExportButton","importBox","importButton","importFileInput","dataMessage"].forEach(function(id){el[id]=document.getElementById(id);});
 
-  const els = {
-    drawDate: document.getElementById("drawDate"),
-    drawButton: document.getElementById("drawButton"),
-    copyButton: document.getElementById("copyButton"),
-    result: document.getElementById("result"),
-    message: document.getElementById("message"),
-    totalCount: document.getElementById("totalCount"),
-    usedCount: document.getElementById("usedCount"),
-    remainingCount: document.getElementById("remainingCount"),
-    nextDrawCount: document.getElementById("nextDrawCount"),
-    pinnedCount: document.getElementById("pinnedCount"),
-    historyList: document.getElementById("historyList"),
-    charactersInput: document.getElementById("charactersInput"),
-    saveCharactersButton: document.getElementById("saveCharactersButton"),
-    loadSampleButton: document.getElementById("loadSampleButton"),
-    resetHistoryButton: document.getElementById("resetHistoryButton"),
-    pinResetButton: document.getElementById("pinResetButton"),
-    duplicateWarning: document.getElementById("duplicateWarning"),
-    exportAllButton: document.getElementById("exportAllButton"),
-    exportCharactersButton: document.getElementById("exportCharactersButton"),
-    exportHistoryButton: document.getElementById("exportHistoryButton"),
-    importFile: document.getElementById("importFile"),
-    importAllButton: document.getElementById("importAllButton"),
-    copyAnnouncementButton: document.getElementById("copyAnnouncementButton"),
-    copyAnnouncementButton2: document.getElementById("copyAnnouncementButton2"),
-    refreshAnnouncementButton: document.getElementById("refreshAnnouncementButton"),
-    announcementPreview: document.getElementById("announcementPreview")
-  };
+function todayISO(){const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");}
+function nowISO(){return new Date().toISOString();}
+function parseNames(text){return String(text||"").split(/\r\n|\r|\n/).map(n=>n.trim()).filter(Boolean);}
+function uniqueNames(names){const out=[],seen=new Set();names.forEach(function(name){if(!seen.has(name)){seen.add(name);out.push(name);}});return out;}
+function getRawCharacters(){return parseNames(el.charactersInput.value);}
+function getCharacters(){return uniqueNames(getRawCharacters());}
+function fnv1a(str){let h=0x811c9dc5;for(let i=0;i<str.length;i++){h^=str.charCodeAt(i);h=Math.imul(h,0x01000193);}return("00000000"+(h>>>0).toString(16)).slice(-8);}
+function getListHash(){return fnv1a(getCharacters().join("\n"));}
+function findDuplicates(names){const seen=new Set(),dupes=new Set();names.forEach(function(name){if(seen.has(name))dupes.add(name);seen.add(name);});return Array.from(dupes);}
+function getUsedSet(){const valid=new Set(getCharacters()),set=new Set();data.usedNames.forEach(function(name){if(valid.has(name))set.add(name);});return set;}
+function setUsedSet(set){const valid=new Set(getCharacters());data.usedNames=Array.from(set).filter(name=>valid.has(name));}
+function getPinnedList(){const valid=new Set(getCharacters());return data.pinnedNames.filter(name=>valid.has(name));}
+function setPinnedList(list){const valid=new Set(getCharacters());data.pinnedNames=uniqueNames(list).filter(name=>valid.has(name));}
+function remainingNames(excludeNames){const used=getUsedSet(),excludes=new Set(excludeNames||[]);return getCharacters().filter(name=>!used.has(name)&&!excludes.has(name));}
+function randomPick(list,count){const pool=list.slice(),result=[];for(let i=0;i<count;i++){const index=Math.floor(Math.random()*pool.length);result.push(pool[index]);pool.splice(index,1);}return result;}
+function setMessage(target,text,type){target.textContent=text||"";target.classList.toggle("error",type==="error");target.classList.toggle("ok",type==="ok");}
 
-  let state = {
-    charactersText: "",
-    history: {},
-    pinned: []
-  };
+function showResult(names){const cards=el.result.querySelectorAll(".card");for(let i=0;i<3;i++){cards[i].textContent=names&&names[i]?names[i]:"-";}renderTemplatePreview();}
+function currentResultNames(){return Array.from(el.result.querySelectorAll(".card")).map(card=>card.textContent.trim()).filter(name=>name&&name!=="-");}
 
-  function todayISO() {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    return `${yyyy}-${mm}-${dd}`;
+function renderStats(){
+  const chars=getCharacters(),raw=getRawCharacters(),used=getUsedSet(),pinned=getPinnedList();
+  setPinnedList(pinned);setUsedSet(used);
+  const remaining=chars.filter(name=>!used.has(name));
+  const drawPool=remaining.filter(name=>!pinned.includes(name));
+  const needed=Math.max(0,3-pinned.length);
+  el.totalCount.textContent=chars.length+"人";
+  el.usedCount.textContent=used.size+"人";
+  el.remainingCount.textContent=remaining.length+"人";
+  el.nextDrawCount.textContent=needed+" / "+drawPool.length;
+  el.pinnedCount.textContent=pinned.length+"人";
+  el.listHashView.textContent=getListHash();
+  const canPinReset=remaining.length>0&&remaining.length<3;
+  el.pinResetButton.classList.toggle("hidden",!canPinReset);
+  const dupes=findDuplicates(raw);
+  if(dupes.length>0){
+    el.duplicateWarning.textContent="重複している名前があります: "+dupes.join(", ")+"\n同名は1人として扱います。別キャラとして扱うなら表記を変えてください。";
+    el.duplicateWarning.classList.remove("hidden");
+  }else{
+    el.duplicateWarning.classList.add("hidden");
+  }
+  el.listDebug.textContent="入力欄の有効行数: "+raw.length+" / 重複除外後: "+chars.length+" / リストID: "+getListHash();
+}
+
+function renderHistory(){
+  const dates=Object.keys(data.history).sort();
+  el.historyList.innerHTML="";
+  if(dates.length===0){
+    const empty=document.createElement("div");empty.className="small";empty.textContent="履歴はまだありません。";el.historyList.appendChild(empty);return;
+  }
+  dates.forEach(function(date){
+    const item=data.history[date]||{},div=document.createElement("div");div.className="history-item";
+    const main=document.createElement("div");main.className="history-main";main.textContent=date+": "+(Array.isArray(item.names)?item.names.join(", "):"");
+    const sub=document.createElement("div");sub.className="history-sub";const remain=typeof item.remainingAfter==="number"?item.remainingAfter:"-";sub.textContent="残り抽選人数: "+remain+"人";
+    div.appendChild(main);div.appendChild(sub);el.historyList.appendChild(div);
+  });
+}
+
+function renderTemplatePreview(){
+  const names=currentResultNames(),date=el.drawDate.value||todayISO();
+  if(names.length!==3){el.templatePreviewBox.classList.add("hidden");el.templatePreviewBox.textContent="";return;}
+  const text=buildTemplateText(date,names);
+  el.templatePreviewBox.textContent=text;
+  el.templatePreviewBox.classList.remove("hidden");
+}
+function renderAll(){renderStats();renderHistory();renderTemplatePreview();}
+
+function saveData(){
+  const payload={app:"wanm",version:2,charactersText:el.charactersInput.value,usedNames:data.usedNames,pinnedNames:data.pinnedNames,history:data.history,template:el.templateInput.value,savedAt:nowISO()};
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(payload));return true;}catch(err){return false;}
+}
+function loadData(){
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);if(!raw)return;
+    const obj=JSON.parse(raw);
+    if(typeof obj.charactersText==="string")el.charactersInput.value=obj.charactersText;
+    data.usedNames=Array.isArray(obj.usedNames)?obj.usedNames:[];
+    data.pinnedNames=Array.isArray(obj.pinnedNames)?obj.pinnedNames:[];
+    data.history=obj.history&&typeof obj.history==="object"?obj.history:{};
+    data.template=typeof obj.template==="string"?obj.template:data.template;
+    el.templateInput.value=data.template;
+  }catch(err){}
+}
+
+function renderForSelectedDate(){
+  const date=el.drawDate.value,item=data.history[date];
+  if(item&&Array.isArray(item.names)){showResult(item.names);setMessage(el.message,"保存済みの結果を表示しています。再抽選したい場合は、もう一度「抽選」を押してください。");}
+  else{showResult([]);setMessage(el.message,"");}
+  renderAll();
+}
+
+function draw(){
+  applyList(false);
+  const date=el.drawDate.value;
+  if(!date){setMessage(el.message,"抽選日を選んでください。","error");return;}
+  const chars=getCharacters();
+  if(chars.length<3){setMessage(el.message,"登録キャラが3人未満です。現在: "+chars.length+"人","error");return;}
+
+  const used=getUsedSet(),existing=data.history[date];
+  if(existing&&Array.isArray(existing.names)){
+    const ok=confirm("この日付には既に結果があります。旧結果を未選出に戻して再抽選しますか？");
+    if(!ok){showResult(existing.names);setMessage(el.message,"既存結果を維持しました。");return;}
+    existing.names.forEach(name=>used.delete(name));
+    delete data.history[date];
+    setUsedSet(used);
   }
 
-  function nowText() {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mi = String(d.getMinutes()).padStart(2, "0");
-    return `${yyyy}-${mm}-${dd} ${hh}:${mi}`;
+  const pinned=getPinnedList(),needed=3-pinned.length;
+  if(needed<0){setMessage(el.message,"ピン留めが3人を超えています。ピン留めをリセットしてください。","error");return;}
+  const candidates=remainingNames(pinned);
+  if(candidates.length<needed){
+    const remaining=remainingNames([]);
+    if(remaining.length>0&&remaining.length<3)setMessage(el.message,"未選出が3人未満です。端数をピン留めして一巡リセットするか、履歴と選出状態をリセットしてください。","error");
+    else setMessage(el.message,"候補が不足しています。必要数: "+needed+"人 / 候補: "+candidates.length+"人","error");
+    renderAll();return;
   }
 
+  const picked=needed>0?randomPick(candidates,needed):[];
+  const names=pinned.concat(picked);
+  if(new Set(names).size!==3){setMessage(el.message,"同キャラが含まれたため保存しませんでした。キャラリストを確認してください。","error");return;}
+  const newUsed=getUsedSet();names.forEach(name=>newUsed.add(name));setUsedSet(newUsed);setPinnedList([]);
+  const remainingAfter=getCharacters().filter(name=>!getUsedSet().has(name)).length;
+  data.history[date]={names:names,remainingAfter:remainingAfter,drawnAt:nowISO()};
+  saveData();showResult(names);renderAll();setMessage(el.message,date+" の結果を保存しました。","ok");
+}
 
-  function stampText() {
-    const d = new Date();
-    const yyyy = d.getFullYear();
-    const mm = String(d.getMonth() + 1).padStart(2, "0");
-    const dd = String(d.getDate()).padStart(2, "0");
-    const hh = String(d.getHours()).padStart(2, "0");
-    const mi = String(d.getMinutes()).padStart(2, "0");
-    const ss = String(d.getSeconds()).padStart(2, "0");
-    return `${yyyy}${mm}${dd}_${hh}${mi}${ss}`;
+function resetAllUsedAndHistory(){
+  const ok=confirm("履歴・選出状態・ピン留めをすべてリセットします。キャラリストは残ります。よろしいですか？");
+  if(!ok)return;
+  data.usedNames=[];data.pinnedNames=[];data.history={};saveData();showResult([]);renderAll();setMessage(el.message,"履歴・選出状態・ピン留めをリセットしました。","ok");
+}
+function pinRemainingAndReset(){
+  applyList(false);
+  const remaining=remainingNames([]);
+  if(!(remaining.length>0&&remaining.length<3)){setMessage(el.message,"ピン留めできる端数候補がありません。","error");return;}
+  const ok=confirm("未選出の端数 "+remaining.join(", ")+" を次回確定枠にして、一巡リセットしますか？");
+  if(!ok)return;
+  data.pinnedNames=remaining;data.usedNames=[];data.history={};saveData();showResult([]);renderAll();setMessage(el.message,"次回確定枠にしました: "+remaining.join(", "),"ok");
+}
+function applyList(showMsg){
+  setUsedSet(getUsedSet());setPinnedList(getPinnedList());renderAll();saveData();
+  if(showMsg)setMessage(el.message,"キャラリストを反映しました。登録キャラ数: "+getCharacters().length+"人","ok");
+}
+function loadSample(){
+  if(el.charactersInput.value.trim()){const ok=confirm("現在の入力欄をサンプルで上書きしますか？");if(!ok)return;}
+  el.charactersInput.value="霊夢\n魔理沙\n咲夜";data.usedNames=[];data.pinnedNames=[];data.history={};applyList(true);
+}
+
+function formatNoticeDate(date) {
+    const m = String(date || "").match(/^(\d{4})-(\d{2})-(\d{2})$/);
+    if (!m) return date || "";
+    return String(Number(m[2])) + "/" + String(Number(m[3]));
   }
 
-  function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (raw) {
-        const loaded = JSON.parse(raw);
-        state.charactersText = typeof loaded.charactersText === "string" ? loaded.charactersText : "";
-        state.history = loaded.history && typeof loaded.history === "object" ? loaded.history : {};
-        state.pinned = Array.isArray(loaded.pinned) ? loaded.pinned : [];
-      }
-    } catch {
-      state = { charactersText: "", history: {}, pinned: [] };
+  function buildTemplateText(date, names) {
+    const noticeDate = formatNoticeDate(date);
+    return el.templateInput.value
+      .replaceAll("{date}", noticeDate)
+      .replaceAll("{names}", names.join(","))
+      .replaceAll("{name1}", names[0] || "")
+      .replaceAll("{name2}", names[1] || "")
+      .replaceAll("{name3}", names[2] || "");
+  }
+function copyResult(){
+  const names=currentResultNames();
+  if(names.length!==3){setMessage(el.message,"コピーできる結果がありません。","error");return;}
+  copyText(names.join(","),ok=>setMessage(el.message,ok?"結果をコピーしました: "+names.join(","):"コピーに失敗しました。",ok?"ok":"error"));
+}
+function copyTemplate(){
+  const names=currentResultNames();
+  if(names.length!==3){setMessage(el.message,"告知文を作る抽選結果がありません。","error");return;}
+  const text=buildTemplateText(el.drawDate.value||todayISO(),names);
+  copyText(text,ok=>setMessage(el.message,ok?"告知文をコピーしました。":"コピーに失敗しました。",ok?"ok":"error"));
+}
+function saveTemplate(){data.template=el.templateInput.value;saveData();renderTemplatePreview();setMessage(el.message,"テンプレートを保存しました。","ok");}
+function resetTemplate(){el.templateInput.value=NOTICE_TEMPLATE_V212;data.template=NOTICE_TEMPLATE_V212;saveData();renderTemplatePreview();setMessage(el.message,"告知文テンプレートをv2.1.2初期状態に戻しました。","ok");}
+function copyText(text,callback){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(()=>callback(true)).catch(()=>fallbackCopy(text,callback));}
+  else fallbackCopy(text,callback);
+}
+function fallbackCopy(text,callback){const temp=document.createElement("textarea");temp.value=text;document.body.appendChild(temp);temp.select();const ok=document.execCommand("copy");document.body.removeChild(temp);callback(ok);}
+
+function textToBase64Url(text){
+  const bytes=new TextEncoder().encode(text);let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));
+  return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");
+}
+function base64UrlToText(b64url){
+  let b64=String(b64url||"").replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+function bytesToBase64Url(bytes){let bin="";bytes.forEach(b=>bin+=String.fromCharCode(b));return btoa(bin).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/g,"");}
+function base64UrlToBytes(b64url){
+  let b64=String(b64url||"").replace(/-/g,"+").replace(/_/g,"/");while(b64.length%4)b64+="=";
+  const bin=atob(b64),bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);return bytes;
+}
+function checksumBytes(bytes){let sum=0;bytes.forEach(b=>sum=(sum+b)&0xffff);return sum.toString(16);}
+
+function makeStateCode(){
+  applyList(false);
+  const chars=getCharacters(),used=getUsedSet(),pinned=getPinnedList(),bytes=new Uint8Array(Math.ceil(chars.length/8));
+  chars.forEach(function(name,index){if(used.has(name))bytes[Math.floor(index/8)]|=(1<<(index%8));});
+  const pinnedIndexes=pinned.map(name=>chars.indexOf(name)).filter(idx=>idx>=0);
+  const payload={a:"wanm",t:"state",v:2,h:getListHash(),n:chars.length,b:bytesToBase64Url(bytes),p:pinnedIndexes,c:checksumBytes(bytes)};
+  return CODE_PREFIX_STATE+textToBase64Url(JSON.stringify(payload));
+}
+function makeHistCode(){
+  applyList(false);
+  const chars=getCharacters();
+  const hist=Object.keys(data.history).sort().map(function(date){
+    const names=Array.isArray(data.history[date].names)?data.history[date].names:[];
+    const idxs=names.map(name=>chars.indexOf(name));
+    return [date,idxs];
+  }).filter(entry=>entry[1].length===3&&entry[1].every(idx=>idx>=0));
+  const payload={a:"wanm",t:"hist",v:2,h:getListHash(),n:chars.length,d:hist};
+  return CODE_PREFIX_HIST+textToBase64Url(JSON.stringify(payload));
+}
+function makeFullJson(){
+  applyList(false);
+  return JSON.stringify({app:"wanm",type:"full",version:2,createdAt:nowISO(),listHash:getListHash(),characters:getCharacters(),usedNames:data.usedNames,pinnedNames:data.pinnedNames,history:data.history,template:el.templateInput.value},null,2);
+}
+function makeListJson(){
+  applyList(false);
+  return JSON.stringify({app:"wanm",type:"list",version:2,createdAt:nowISO(),listHash:getListHash(),characters:getCharacters()},null,2);
+}
+function setExport(text,kind,label){el.exportBox.value=text;data.lastExportKind=kind;setMessage(el.dataMessage,label+" を書き出しました。","ok");}
+function copyExport(){
+  const text=el.exportBox.value;
+  if(!text.trim()){setMessage(el.dataMessage,"コピーする書き出し内容がありません。","error");return;}
+  copyText(text,ok=>setMessage(el.dataMessage,ok?"書き出し内容をコピーしました。":"コピーに失敗しました。",ok?"ok":"error"));
+}
+function downloadExport(){
+  const text=el.exportBox.value;
+  if(!text.trim()){setMessage(el.dataMessage,"保存する書き出し内容がありません。","error");return;}
+  const isJson=data.lastExportKind==="full-json"||data.lastExportKind==="list-json";
+  const ext=isJson?"json":"txt",filename="wanm-"+data.lastExportKind+"-"+todayISO()+"."+ext,mime=isJson?"application/json":"text/plain";
+  const blob=new Blob([text],{type:mime+";charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");
+  a.href=url;a.download=filename;a.click();URL.revokeObjectURL(url);
+  setMessage(el.dataMessage,"ファイル保存を開始しました: "+filename,"ok");
+}
+
+function importAny(){
+  const text=el.importBox.value.trim();
+  if(!text){setMessage(el.dataMessage,"読み込むコードまたはJSONがありません。","error");return;}
+  try{
+    if(text.startsWith(CODE_PREFIX_STATE))importStateCode(text);
+    else if(text.startsWith(CODE_PREFIX_HIST))importHistCode(text);
+    else{
+      const obj=JSON.parse(text);
+      if(obj.type==="list")importListJson(obj);
+      else if(obj.type==="full"||obj.app==="wanm")importFullJson(obj);
+      else throw new Error("種類を判定できないJSONです。");
     }
+  }catch(err){setMessage(el.dataMessage,"読み込みに失敗しました。\n"+err.message,"error");}
+}
+function confirmHash(payloadHash,label){
+  if(payloadHash&&payloadHash!==getListHash()){
+    return confirm(label+" のリストIDが現在のキャラリストと一致しません。\nコード側: "+payloadHash+"\n現在側: "+getListHash()+"\n\n読み込むと選出状態や履歴がズレる可能性があります。続行しますか？");
   }
-
-  function saveState() {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  }
-
-  function parseCharacters(text = state.charactersText) {
-    return text
-      .split(/\r?\n/)
-      .map(s => s.trim())
-      .filter(Boolean);
-  }
-
-  function getDuplicates(list) {
-    const seen = new Set();
-    const dupes = new Set();
-    for (const name of list) {
-      if (seen.has(name)) dupes.add(name);
-      seen.add(name);
-    }
-    return Array.from(dupes);
-  }
-
-  function uniqueList(list) {
-    return Array.from(new Set(list));
-  }
-
-  function historyEntries() {
-    return Object.entries(state.history)
-      .map(([date, item]) => ({ date, ...item }))
-      .sort((a, b) => a.date.localeCompare(b.date));
-  }
-
-  function usedNames(excludeDate = null) {
-    const set = new Set();
-    for (const [date, item] of Object.entries(state.history)) {
-      if (excludeDate && date === excludeDate) continue;
-      if (!item || !Array.isArray(item.names)) continue;
-      for (const name of item.names) set.add(name);
-    }
-    return set;
-  }
-
-  function remainingCandidates(excludeDate = null) {
-    const characters = uniqueList(parseCharacters());
-    const used = usedNames(excludeDate);
-    return characters.filter(name => !used.has(name));
-  }
-
-  function calculateRemainingAfter(names, targetDate) {
-    const characters = uniqueList(parseCharacters());
-    const used = usedNames(targetDate);
-    for (const name of names) used.add(name);
-    let count = 0;
-    for (const name of characters) {
-      if (!used.has(name)) count += 1;
-    }
-    return count;
-  }
-
-  function randomPick(list, count) {
-    const pool = [...list];
-    const picked = [];
-    for (let i = 0; i < count; i++) {
-      const index = Math.floor(Math.random() * pool.length);
-      picked.push(pool[index]);
-      pool.splice(index, 1);
-    }
-    return picked;
-  }
-
-  function setMessage(text, isError = false) {
-    els.message.textContent = text;
-    els.message.classList.toggle("error", isError === true || isError === "error");
-    els.message.classList.toggle("ok", isError === "ok");
-  }
-
-  function showResult(names) {
-    const cards = els.result.querySelectorAll(".card");
-    for (let i = 0; i < 3; i++) {
-      cards[i].textContent = names && names[i] ? names[i] : "-";
-    }
-    if (els.announcementPreview) {
-      refreshAnnouncementPreview();
-    }
-  }
-
-  function currentResultNames() {
-    return Array.from(els.result.querySelectorAll(".card"))
-      .map(card => card.textContent.trim())
-      .filter(name => name && name !== "-");
-  }
-
-  function formatDateForAnnouncement(dateText) {
-    if (!dateText) return "";
-    const parts = dateText.split("-");
-    if (parts.length !== 3) return dateText;
-    const month = String(Number(parts[1]));
-    const day = String(Number(parts[2]));
-    return `${month}/${day}`;
-  }
-
-  function buildAnnouncementText() {
-    const date = formatDateForAnnouncement(els.drawDate.value);
-    const names = currentResultNames();
-
-    if (!date || names.length !== 3) {
-      return "";
-    }
-
-    return [
-      `次回${date}　22：00より開催　`,
-      "#深夜の真剣MMD60分一本勝負 ※東方版",
-      `お題：${names[0]},${names[1]},${names[2]} `,
-      "①チャレンジ精神・初心者歓迎",
-      "②完成品はタグを付けて投稿",
-      "③作りたいように作る",
-      "④詳しいルールはプロフィール参照"
-    ].join("\n");
-  }
-
-  function refreshAnnouncementPreview() {
-    const text = buildAnnouncementText();
-    els.announcementPreview.value = text || "抽選結果が3人表示されると、ここに告知文が表示されます。";
-  }
-
-  function renderStats() {
-    const characters = uniqueList(parseCharacters());
-    const used = usedNames();
-    const remaining = remainingCandidates();
-    const pinned = state.pinned.filter(name => characters.includes(name));
-
-    if (pinned.length !== state.pinned.length) {
-      state.pinned = pinned;
-      saveState();
-    }
-
-    els.totalCount.textContent = `${characters.length}人`;
-    els.usedCount.textContent = `${Array.from(used).filter(name => characters.includes(name)).length}人`;
-    els.remainingCount.textContent = `${remaining.length}人`;
-    els.nextDrawCount.textContent = `3 / ${remaining.length}`;
-    els.pinnedCount.textContent = `${pinned.length}人`;
-
-    const canPinReset = remaining.length > 0 && remaining.length < 3;
-    els.pinResetButton.classList.toggle("hidden", !canPinReset);
-
-    const dupes = getDuplicates(parseCharacters());
-    if (dupes.length > 0) {
-      els.duplicateWarning.textContent = `重複している名前があります: ${dupes.join(", ")}\n抽選時は同名キャラを1人として扱います。必要なら表記を変えてください。`;
-      els.duplicateWarning.classList.remove("hidden");
-    } else {
-      els.duplicateWarning.classList.add("hidden");
-    }
-  }
-
-  function renderHistory() {
-    const entries = historyEntries();
-    els.historyList.innerHTML = "";
-
-    if (entries.length === 0) {
-      const empty = document.createElement("div");
-      empty.className = "small";
-      empty.textContent = "履歴はまだありません。";
-      els.historyList.appendChild(empty);
-      return;
-    }
-
-    for (const item of entries) {
-      const div = document.createElement("div");
-      div.className = "history-item";
-      const main = document.createElement("div");
-      main.className = "history-main";
-      main.textContent = `${item.date}: ${item.names.join(", ")}`;
-      const sub = document.createElement("div");
-      sub.className = "history-sub";
-      sub.textContent = `残り抽選人数: ${item.remainingAfter}人`;
-      div.appendChild(main);
-      div.appendChild(sub);
-      els.historyList.appendChild(div);
-    }
-  }
-
-  function renderForSelectedDate() {
-    const date = els.drawDate.value;
-    const item = state.history[date];
-    if (item && Array.isArray(item.names)) {
-      showResult(item.names);
-      setMessage(`保存済みの結果を表示しています。再抽選したい場合は、もう一度「抽選」を押してください。`);
-    } else {
-      showResult([]);
-      setMessage("");
-    }
-    renderStats();
-    renderHistory();
-  }
-
-  function draw() {
-    const date = els.drawDate.value;
-    if (!date) {
-      setMessage("抽選日を選んでください。", true);
-      return;
-    }
-
-    const characters = uniqueList(parseCharacters());
-    if (characters.length < 3) {
-      setMessage("登録キャラが3人未満です。キャラリストを追加してください。", true);
-      return;
-    }
-
-    const existing = state.history[date];
-    if (existing) {
-      const ok = confirm("この日付には既に結果があります。旧結果を候補に戻して再抽選しますか？");
-      if (!ok) {
-        showResult(existing.names);
-        setMessage("既存結果を維持しました。");
-        return;
-      }
-    }
-
-    const pinned = state.pinned.filter(name => characters.includes(name));
-    const pinnedCount = pinned.length;
-    const needed = 3 - pinnedCount;
-
-    if (needed < 0) {
-      setMessage("ピン留めが3人を超えています。履歴をリセットしてから再度試してください。", true);
-      return;
-    }
-
-    let candidates = remainingCandidates(date)
-      .filter(name => !pinned.includes(name));
-
-    if (needed === 0) {
-      candidates = [];
-    }
-
-    if (candidates.length < needed) {
-      const remaining = remainingCandidates(date).length;
-      if (remaining > 0 && remaining < 3) {
-        setMessage("残り候補が3人未満です。履歴をリセットするか、残り候補をピン留めして履歴リセットしてください。", true);
-      } else {
-        setMessage(`候補が不足しています。必要数: ${needed}人 / 候補: ${candidates.length}人`, true);
-      }
-      renderStats();
-      return;
-    }
-
-    const picked = needed > 0 ? randomPick(candidates, needed) : [];
-    const names = [...pinned, ...picked];
-
-    if (new Set(names).size !== 3) {
-      setMessage("同キャラが含まれたため保存しませんでした。キャラリストの重複を確認してください。", true);
-      return;
-    }
-
-    const remainingAfter = calculateRemainingAfter(names, date);
-    state.history[date] = {
-      names,
-      remainingAfter,
-      drawnAt: nowText()
-    };
-
-    if (pinned.length > 0) {
-      state.pinned = [];
-    }
-
-    saveState();
-    showResult(names);
-    setMessage(`${date} の結果を保存しました。`);
-    renderStats();
-    renderHistory();
-  }
-
-  async function copyResult() {
-    const names = currentResultNames();
-    if (names.length !== 3) {
-      setMessage("コピーできる結果がありません。", true);
-      return;
-    }
-
-    const text = names.join(",");
-    try {
-      await navigator.clipboard.writeText(text);
-      setMessage(`コピーしました: ${text}`);
-    } catch {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(temp);
-      setMessage(ok ? `コピーしました: ${text}` : `コピーに失敗しました。手動でコピーしてください: ${text}`, !ok);
-    }
-  }
-
-  async function copyAnnouncement() {
-    const text = buildAnnouncementText();
-
-    if (!text) {
-      setMessage("告知文コピーには、日付と3人分の抽選結果が必要です。", true);
-      refreshAnnouncementPreview();
-      return;
-    }
-
-    try {
-      await navigator.clipboard.writeText(text);
-      setMessage("告知文をコピーしました。");
-    } catch {
-      const temp = document.createElement("textarea");
-      temp.value = text;
-      document.body.appendChild(temp);
-      temp.select();
-      const ok = document.execCommand("copy");
-      document.body.removeChild(temp);
-      setMessage(ok ? "告知文をコピーしました。" : "コピーに失敗しました。プレビュー欄から手動でコピーしてください。", !ok);
-    }
-
-    refreshAnnouncementPreview();
-  }
-
-  function saveCharacters() {
-    state.charactersText = els.charactersInput.value;
-    saveState();
-    setMessage("キャラリストを保存しました。");
-    renderStats();
-    renderHistory();
-  }
-
-  function resetHistory() {
-    const ok = confirm("履歴をすべて削除します。抽選済み判定もリセットされます。よろしいですか？");
-    if (!ok) return;
-    state.history = {};
-    state.pinned = [];
-    saveState();
-    showResult([]);
-    setMessage("履歴をリセットしました。");
-    renderStats();
-    renderHistory();
-  }
-
-  function pinRemainingAndReset() {
-    const remaining = remainingCandidates();
-    if (!(remaining.length > 0 && remaining.length < 3)) {
-      setMessage("ピン留めできる端数候補がありません。", true);
-      return;
-    }
-
-    const ok = confirm(`残り候補 ${remaining.join(", ")} を次回確定枠にして、履歴をリセットしますか？`);
-    if (!ok) return;
-
-    state.pinned = remaining;
-    state.history = {};
-    saveState();
-    showResult([]);
-    setMessage(`次回確定枠にしました: ${remaining.join(", ")}\n次回抽選では不足分だけ通常候補から抽選します。`);
-    renderStats();
-    renderHistory();
-  }
-
-  function loadSample() {
-    if (els.charactersInput.value.trim()) {
-      const ok = confirm("現在の入力欄をサンプルで上書きしますか？");
-      if (!ok) return;
-    }
-    els.charactersInput.value = "霊夢\n魔理沙\n咲夜";
-    setMessage("サンプルを入力欄に入れました。保存すると反映されます。");
-    renderStats();
-  }
-
-
-
-  function downloadText(filename, content, mimeType = "text/plain;charset=utf-8") {
-    const blob = new Blob([content], { type: mimeType });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = filename;
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
-  }
-
-  function csvEscape(value) {
-    const s = String(value ?? "");
-    return '"' + s.replace(/"/g, '""') + '"';
-  }
-
-  function exportAllJson() {
-    state.charactersText = els.charactersInput.value;
-    saveState();
-
-    const payload = {
-      app: "one_m_generator_web",
-      version: APP_VERSION,
-      exportedAt: new Date().toISOString(),
-      charactersText: state.charactersText,
-      characters: uniqueList(parseCharacters()),
-      history: state.history,
-      pinned: state.pinned
-    };
-
-    downloadText(
-      `one_m_generator_backup_${stampText()}.json`,
-      JSON.stringify(payload, null, 2),
-      "application/json;charset=utf-8"
-    );
-
-    setMessage("全部バックアップJSONを書き出しました。");
-  }
-
-  function exportCharactersTxt() {
-    state.charactersText = els.charactersInput.value;
-    saveState();
-
-    const characters = uniqueList(parseCharacters());
-    const content = characters.join("\n") + (characters.length > 0 ? "\n" : "");
-
-    downloadText(
-      `one_m_generator_character_list_${stampText()}.txt`,
-      content,
-      "text/plain;charset=utf-8"
-    );
-
-    setMessage(`キャラリストTXTを書き出しました。登録キャラ数: ${characters.length}人`);
-  }
-
-  function exportHistoryCsv() {
-    const entries = historyEntries();
-    const rows = [
-      ["抽選日", "1人目", "2人目", "3人目", "コピー用", "残り抽選人数", "抽選操作日時"].map(csvEscape).join(",")
-    ];
-
-    for (const item of entries) {
-      const names = Array.isArray(item.names) ? item.names : [];
-      rows.push([
-        item.date,
-        names[0] || "",
-        names[1] || "",
-        names[2] || "",
-        names.join(","),
-        item.remainingAfter ?? "",
-        item.drawnAt || ""
-      ].map(csvEscape).join(","));
-    }
-
-    downloadText(
-      `one_m_generator_history_${stampText()}.csv`,
-      "\ufeff" + rows.join("\n") + "\n",
-      "text/csv;charset=utf-8"
-    );
-
-    setMessage(`履歴CSVを書き出しました。履歴件数: ${entries.length}件`);
-  }
-
-  function importAllJson() {
-    const file = els.importFile.files && els.importFile.files[0];
-    if (!file) {
-      setMessage("読み込むJSONファイルを選んでください。", true);
-      return;
-    }
-
-    const ok = confirm("JSONから復元すると、現在のキャラリスト・履歴・ピン留めは上書きされます。よろしいですか？");
-    if (!ok) return;
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      try {
-        const loaded = JSON.parse(String(reader.result || ""));
-        const charactersText =
-          typeof loaded.charactersText === "string"
-            ? loaded.charactersText
-            : Array.isArray(loaded.characters)
-              ? loaded.characters.join("\n")
-              : "";
-
-        state.charactersText = charactersText;
-        state.history = loaded.history && typeof loaded.history === "object" ? loaded.history : {};
-        state.pinned = Array.isArray(loaded.pinned) ? loaded.pinned : [];
-
-        els.charactersInput.value = state.charactersText;
-        saveState();
-
-        // v1.2 表示改善:
-        // 復元後、現在選択中の日付に履歴があればその結果を上部カードへ表示する。
-        // 現在の日付に履歴がない場合は、履歴内の最新日付へ自動移動して表示する。
-        const restoredEntries = historyEntries();
-        const selectedDate = els.drawDate.value;
-        const selectedItem = state.history[selectedDate];
-
-        if (selectedItem && Array.isArray(selectedItem.names)) {
-          showResult(selectedItem.names);
-          renderStats();
-          renderHistory();
-          setMessage(`JSONから復元しました。${selectedDate} の結果を表示しています。`, "ok");
-        } else if (restoredEntries.length > 0) {
-          const latest = restoredEntries[restoredEntries.length - 1];
-          els.drawDate.value = latest.date;
-          showResult(latest.names);
-          renderStats();
-          renderHistory();
-          setMessage(`JSONから復元しました。履歴内の最新日 ${latest.date} を表示しています。`, "ok");
-        } else {
-          showResult([]);
-          renderStats();
-          renderHistory();
-          setMessage("JSONから復元しました。履歴は空です。", "ok");
-        }
-      } catch (e) {
-        setMessage("JSONの読み込みに失敗しました。ファイル形式を確認してください。", true);
-      }
-    };
-    reader.readAsText(file, "utf-8");
-  }
-
-  function init() {
-    loadState();
-    els.drawDate.value = todayISO();
-    els.charactersInput.value = state.charactersText;
-
-    els.drawButton.addEventListener("click", draw);
-    els.copyButton.addEventListener("click", copyResult);
-    els.copyAnnouncementButton.addEventListener("click", copyAnnouncement);
-    els.copyAnnouncementButton2.addEventListener("click", copyAnnouncement);
-    els.refreshAnnouncementButton.addEventListener("click", refreshAnnouncementPreview);
-    els.saveCharactersButton.addEventListener("click", saveCharacters);
-    els.loadSampleButton.addEventListener("click", loadSample);
-    els.resetHistoryButton.addEventListener("click", resetHistory);
-    els.pinResetButton.addEventListener("click", pinRemainingAndReset);
-    els.drawDate.addEventListener("change", renderForSelectedDate);
-    els.exportAllButton.addEventListener("click", exportAllJson);
-    els.exportCharactersButton.addEventListener("click", exportCharactersTxt);
-    els.exportHistoryButton.addEventListener("click", exportHistoryCsv);
-    els.importAllButton.addEventListener("click", importAllJson);
-    els.charactersInput.addEventListener("input", () => {
-      const old = state.charactersText;
-      state.charactersText = els.charactersInput.value;
-      renderStats();
-      state.charactersText = old;
-    });
-
-    renderForSelectedDate();
-    refreshAnnouncementPreview();
-  }
-
-  init();
+  return true;
+}
+function importStateCode(code){
+  const payload=JSON.parse(base64UrlToText(code.slice(CODE_PREFIX_STATE.length)));
+  if(payload.a!=="wanm"||payload.t!=="state")throw new Error("STATE CODEではありません。");
+  if(!confirmHash(payload.h,"STATE CODE"))return;
+  const chars=getCharacters(),bytes=base64UrlToBytes(payload.b),used=[];
+  chars.forEach(function(name,index){const flag=bytes[Math.floor(index/8)]&(1<<(index%8));if(flag)used.push(name);});
+  const pinned=Array.isArray(payload.p)?payload.p.map(idx=>chars[idx]).filter(Boolean):[];
+  const ok=confirm("これは STATE CODE です。\n選出済み: "+used.length+"人\nピン留め: "+pinned.length+"人\n\n日付履歴は復元されません。現在の履歴を空にして、選出/非選出状態だけ上書きしますか？");
+  if(!ok)return;
+  data.usedNames=used;data.pinnedNames=pinned;data.history={};saveData();showResult([]);renderAll();
+  setMessage(el.dataMessage,"STATE CODEを読み込みました。履歴は空になっています。","ok");
+}
+function importHistCode(code){
+  const payload=JSON.parse(base64UrlToText(code.slice(CODE_PREFIX_HIST.length)));
+  if(payload.a!=="wanm"||payload.t!=="hist")throw new Error("HIST CODEではありません。");
+  if(!confirmHash(payload.h,"HIST CODE"))return;
+  const chars=getCharacters(),history={},used=new Set();
+  if(!Array.isArray(payload.d))throw new Error("履歴データがありません。");
+  payload.d.forEach(function(entry){
+    const date=entry[0],idxs=entry[1];
+    if(!date||!Array.isArray(idxs)||idxs.length!==3)return;
+    const names=idxs.map(idx=>chars[idx]);
+    if(names.every(Boolean)){names.forEach(name=>used.add(name));history[date]={names:names,remainingAfter:Math.max(0,chars.length-used.size),drawnAt:nowISO()};}
+  });
+  const ok=confirm("これは HIST CODE です。\n履歴件数: "+Object.keys(history).length+"件\n選出済み再計算: "+used.size+"人\n\n現在の履歴と選出状態を上書きしますか？");
+  if(!ok)return;
+  data.history=history;data.usedNames=Array.from(used);data.pinnedNames=[];saveData();showResult([]);renderAll();
+  setMessage(el.dataMessage,"HIST CODEを読み込みました。履歴と選出状態を復元しました。","ok");
+}
+function importListJson(obj){
+  if(!Array.isArray(obj.characters))throw new Error("LIST JSONにキャラリストがありません。");
+  const ok=confirm("これは LIST JSON です。\nキャラリスト: "+obj.characters.length+"人\n\nキャラリストを更新し、履歴・選出状態・ピン留めを初期化します。よろしいですか？");
+  if(!ok)return;
+  el.charactersInput.value=uniqueNames(obj.characters.map(String)).join("\n");
+  data.usedNames=[];data.pinnedNames=[];data.history={};saveData();showResult([]);renderAll();
+  setMessage(el.dataMessage,"LIST JSONを読み込みました。初期状態になりました。","ok");
+}
+function importFullJson(obj){
+  const chars=Array.isArray(obj.characters)?obj.characters.map(String):parseNames(obj.charactersText||"");
+  if(chars.length===0)throw new Error("FULL JSONにキャラリストがありません。");
+  const ok=confirm("これは FULL JSON です。\nキャラリスト・履歴・選出状態・テンプレートをすべて上書きします。\n\nよろしいですか？");
+  if(!ok)return;
+  el.charactersInput.value=uniqueNames(chars).join("\n");
+  data.history=obj.history&&typeof obj.history==="object"?obj.history:{};
+  data.usedNames=Array.isArray(obj.usedNames)?obj.usedNames.map(String):deriveUsedFromHistory(data.history);
+  data.pinnedNames=Array.isArray(obj.pinnedNames)?obj.pinnedNames.map(String):Array.isArray(obj.pinned)?obj.pinned.map(String):[];
+  if(typeof obj.template==="string"){data.template=obj.template;if(OLD_SIMPLE_TEMPLATES.includes(data.template)){data.template=NOTICE_TEMPLATE_V212;}el.templateInput.value=data.template;}
+  setUsedSet(getUsedSet());setPinnedList(getPinnedList());saveData();showResult([]);renderAll();
+  setMessage(el.dataMessage,"FULL JSONを読み込みました。","ok");
+}
+function deriveUsedFromHistory(history){
+  const set=new Set();
+  Object.keys(history||{}).forEach(function(date){const item=history[date];if(item&&Array.isArray(item.names))item.names.forEach(name=>set.add(String(name)));});
+  return Array.from(set);
+}
+function handleImportFile(event){
+  const file=event.target.files&&event.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=function(){el.importBox.value=String(reader.result||"");setMessage(el.dataMessage,"ファイルを読み込み欄に入れました。内容を確認して「読み込み」を押してください。","ok");};
+  reader.onerror=function(){setMessage(el.dataMessage,"ファイルの読み込みに失敗しました。","error");};
+  reader.readAsText(file,"utf-8");
+}
+
+function bind(){
+  el.drawButton.addEventListener("click",draw);
+  el.copyResultButton.addEventListener("click",copyResult);
+  el.drawDate.addEventListener("change",renderForSelectedDate);
+  el.resetUsedButton.addEventListener("click",resetAllUsedAndHistory);
+  el.pinResetButton.addEventListener("click",pinRemainingAndReset);
+  el.copyTemplateButton.addEventListener("click",copyTemplate);
+  el.saveTemplateButton.addEventListener("click",saveTemplate);
+  el.resetTemplateButton.addEventListener("click",resetTemplate);
+  el.templateInput.addEventListener("input",renderTemplatePreview);
+  el.applyListButton.addEventListener("click",()=>applyList(true));
+  el.saveListButton.addEventListener("click",function(){saveData();setMessage(el.message,"リストを保存しました。","ok");});
+  el.loadSampleButton.addEventListener("click",loadSample);
+  el.charactersInput.addEventListener("input",renderAll);
+  el.exportStateCodeButton.addEventListener("click",()=>setExport(makeStateCode(),"state-code","STATE CODE"));
+  el.exportHistCodeButton.addEventListener("click",()=>setExport(makeHistCode(),"hist-code","HIST CODE"));
+  el.exportFullJsonButton.addEventListener("click",()=>setExport(makeFullJson(),"full-json","FULL JSON"));
+  el.exportListJsonButton.addEventListener("click",()=>setExport(makeListJson(),"list-json","LIST JSON"));
+  el.copyExportButton.addEventListener("click",copyExport);
+  el.downloadExportButton.addEventListener("click",downloadExport);
+  el.importButton.addEventListener("click",importAny);
+  el.importFileInput.addEventListener("change",handleImportFile);
+}
+
+function init(){el.drawDate.value=todayISO();loadData();if(OLD_SIMPLE_TEMPLATES.includes(el.templateInput.value)){el.templateInput.value=NOTICE_TEMPLATE_V212;data.template=NOTICE_TEMPLATE_V212;saveData();}bind();renderForSelectedDate();}
+init();
 })();
 </script>
 </body>
